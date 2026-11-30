@@ -200,6 +200,8 @@
   .form-wrap { background: var(--soft); border: 1px solid var(--line); border-radius: 8px; padding: 26px 18px; text-align: left; }
   .form-field { display: flex; flex-direction: column; gap: 8px; }
   .form-field label { font-size: 14px; font-weight: 900; letter-spacing: -0.01em; color: var(--cream); }
+  .form-field .tel-error { font-size: 13px; font-weight: 700; color: #FF8A7A; line-height: 1.45; }
+  .form-field input.tel-mal { border-color: #FF8A7A; }
   .form-field .hint { font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.45; }
   .form-field input, .form-field select, .form-field textarea {
     background: rgba(30,30,30,0.6); border: 1px solid var(--line); color: var(--cream);
@@ -474,6 +476,7 @@ var MESA = { iso: '2026-12-09', inicio: Date.parse('2026-12-09T22:00:00Z'), larg
         <label for="whatsapp">whatsapp</label>
         <span class="hint">por acá te llega el link de Zoom el día del taller.</span>
         <input type="tel" id="whatsapp" name="whatsapp" required placeholder="11 1234 5678">
+        <span class="tel-error" id="tel-error" role="alert" hidden></span>
       </div>
       <div class="form-field">
         <label for="clientes">cuántos clientes activos tenés hoy?</label>
@@ -546,8 +549,49 @@ var MESA = { iso: '2026-12-09', inicio: Date.parse('2026-12-09T22:00:00Z'), larg
     }
     const form = document.getElementById('taller-form');
     const btn = form.querySelector('button[type="submit"]');
+    // Regla de Juan (30/11): sin un WhatsApp bien cargado no se avanza. Misma cuenta que
+    // normalizarTelefono en btb-capture/api/registro.js (si cambia una, cambiar la otra).
+    var TEL_PAISES = { MX: ['52', 10, 'México'], CO: ['57', 10, 'Colombia'], PA: ['507', 8, 'Panamá'], CR: ['506', 8, 'Costa Rica'] };
+    function telValido(valor, pais) {
+      var n = String(valor || '').replace(/[^0-9]/g, '');
+      if (n.indexOf('00') === 0) n = n.slice(2);
+      if (pais === 'OTRO') return n.length >= 10 && n.length <= 15 && n.charAt(0) !== '0';
+      var p = TEL_PAISES[pais];
+      if (!p) {
+        if (n.indexOf('54') === 0) n = n.slice(2);
+        if (n.charAt(0) === '9') n = n.slice(1);
+        if (n.charAt(0) === '0') n = n.slice(1);
+        if (n.length === 12) { for (var c = 2; c <= 4; c++) { if (n.slice(c, c + 2) === '15') { n = n.slice(0, c) + n.slice(c + 2); break; } } }
+        return n.length === 10;
+      }
+      if (n.indexOf(p[0]) === 0 && n.length > p[1]) n = n.slice(p[0].length);
+      else if (n.length > p[1] && ['54', '52', '57', '507', '506'].some(function (k) { return k !== p[0] && n.indexOf(k) === 0; })) return false;
+      if (p[0] === '52' && n.length === 11 && n.charAt(0) === '1') n = n.slice(1);
+      if (n.charAt(0) === '0') n = n.slice(1);
+      return n.length === p[1];
+    }
+    function telMensaje(pais) {
+      if (pais === 'OTRO') return 'Escribí tu WhatsApp con el código de país adelante (ej: +34 612 345 678). Por ahí te llega el link de Zoom.';
+      var p = TEL_PAISES[pais];
+      if (!p) return 'Revisá tu WhatsApp: son 10 números con el código de área, sin el 0 ni el 15 (ej: 11 1234 5678). Por ahí te llega el link de Zoom.';
+      return 'Revisá tu WhatsApp: en ' + p[2] + ' son ' + p[1] + ' números' + (p[1] === 10 ? ' con el código de área' : '') + '. Si no sos de ' + p[2] + ', cambiá el país arriba. Por ahí te llega el link de Zoom.';
+    }
+    function telError(msg) {
+      var box = document.getElementById('tel-error'), inp = document.getElementById('whatsapp');
+      if (!msg) { box.hidden = true; box.textContent = ''; inp.classList.remove('tel-mal'); return; }
+      box.textContent = msg; box.hidden = false; inp.classList.add('tel-mal');
+      inp.scrollIntoView({ behavior: 'smooth', block: 'center' }); inp.focus();
+    }
+    document.getElementById('whatsapp').addEventListener('input', function () { telError(''); });
+    document.getElementById('pais').addEventListener('change', function () { telError(''); });
     form.addEventListener('submit', async function(e) {
       e.preventDefault();
+      var paisSel = document.getElementById('pais').value;
+      if (!telValido(document.getElementById('whatsapp').value, paisSel)) {
+        telError(telMensaje(paisSel));
+        try { fbq('trackCustom', 'TelefonoInvalido', { pais: paisSel }); } catch (x) {}
+        return;
+      }
       var tk = document.getElementById('ticket').value, cl = document.getElementById('clientes').value;
       var rb = document.getElementById('rubro').value, of = document.getElementById('oferta').value || '';
       var TERAPIAS = /aura|ak[aá]shic|dise[nñ]o humano|tarot|astrolog|reiki|constelaci|biodecodific|registros ak|chakra|canaliz|comunicaci[oó]n (con )?animal|numerolog|sanaci[oó]n|energ[ií]a (sutil|vital)/i;
@@ -570,6 +614,10 @@ var MESA = { iso: '2026-12-09', inicio: Date.parse('2026-12-09T22:00:00Z'), larg
       const originalLabel = btn.textContent; btn.disabled = true; btn.textContent = 'reservando…';
       try {
         const res = await fetch(CAPTURA_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(formData) });
+        if (res.status === 400) {
+          var cuerpoErr = {}; try { cuerpoErr = await res.json(); } catch (x) {}
+          if (cuerpoErr.error === 'telefono') { btn.disabled = false; btn.textContent = originalLabel; telError(telMensaje(paisSel)); return; }
+        }
         if (!res.ok) throw new Error('Respuesta no OK: ' + res.status);
         if (window.fbq) fbq('track', 'Lead', { content_name: 'Taller 9/12 — registro', content_category: formData.rubro }, { eventID: eventId });
         const quierePrevia = PREVIA_ABIERTA && Date.now() < PREVIA_CIERRE && PREVIA_CLIENTES.includes(cl) && document.getElementById('previa').checked;
