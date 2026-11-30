@@ -1,0 +1,25 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Be the Brand//Taller 9-12//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:taller-9dic-2026@bethebrand.lat
+DTSTAMP:20261130T150000Z
+DTSTART:20261209T220000Z
+DTEND:20261209T224500Z
+SUMMARY:Taller gratis · Tenés clientes y no te queda tiempo para nada
+DESCRIPTION:Taller en vivo por Zoom con Juan Herrera (Be the Brand). El link de Zoom te llega por WhatsApp el mismo miércoles. Info: https://bethebrand.lat/taller
+URL:https://bethebrand.lat/taller
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 1 hora arranca el taller
+TRIGGER:-PT1H
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:En 10 minutos arranca el taller
+TRIGGER:-PT10M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
