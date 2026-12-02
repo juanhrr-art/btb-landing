@@ -6,9 +6,9 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:taller-9dic-2026@bethebrand.lat
 DTSTAMP:20261202T180000Z
-SEQUENCE:1
+SEQUENCE:2
 DTSTART:20261209T220000Z
-DTEND:20261209T230000Z
+DTEND:20261210T003000Z
 SUMMARY:Taller gratis · Tenés clientes y no te queda tiempo para nada
 DESCRIPTION:Taller en vivo por Zoom con Juan Herrera (Be the Brand). El link de Zoom te llega por WhatsApp el mismo miércoles. Info: https://bethebrand.lat/taller
 LOCATION:Zoom (el link te llega por WhatsApp)
