@@ -508,6 +508,25 @@ var MESA = { iso: '2026-12-09', inicio: Date.parse('2026-12-09T22:00:00Z'), larg
         <textarea id="oferta" name="oferta" rows="3" placeholder="una marca de ropa que manda el material tarde y después pide cambios el día de la entrega"></textarea>
       </div>
       <div class="form-field">
+        <label for="cuando">cuándo querés empezar a recuperar ese tiempo?</label>
+        <select id="cuando" name="cuando" required>
+          <option value="">seleccioná</option>
+          <option value="esta_semana">esta semana</option>
+          <option value="este_mes">este mes</option>
+          <option value="enero_febrero">en enero o febrero</option>
+          <option value="mas_adelante">más adelante</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="invertir">invertirías para resolverlo?</label>
+        <select id="invertir" name="invertir" required>
+          <option value="">seleccioná</option>
+          <option value="si">sí</option>
+          <option value="si_si_sirve">sí, si veo que me sirve</option>
+          <option value="no">por ahora no</option>
+        </select>
+      </div>
+      <div class="form-field">
         <label for="instagram">tu Instagram <span class="hint">(o el de tu agencia)</span></label>
         <input type="text" id="instagram" name="instagram" placeholder="@tucuenta (opcional)">
       </div>
@@ -607,7 +626,7 @@ var MESA = { iso: '2026-12-09', inicio: Date.parse('2026-12-09T22:00:00Z'), larg
         nombre: document.getElementById('nombre').value, rubro: rb, facturacion: '',
         email: document.getElementById('email').value, whatsapp: document.getElementById('whatsapp').value,
         pais: document.getElementById('pais').value, instagram: document.getElementById('instagram').value,
-        clientes: cl, ticket: tk, oferta: of, event_id: eventId, fbp: getCookie('_fbp'), fbc: getCookie('_fbc'),
+        clientes: cl, ticket: tk, oferta: of, cuando: document.getElementById('cuando').value, invertir: document.getElementById('invertir').value, event_id: eventId, fbp: getCookie('_fbp'), fbc: getCookie('_fbc'),
         utm_source: attr.utm_source, utm_medium: attr.utm_medium, utm_campaign: attr.utm_campaign,
         page_url: window.location.href, timestamp: new Date().toISOString(), source: 'btb-landing-taller'
       };
@@ -619,7 +638,13 @@ var MESA = { iso: '2026-12-09', inicio: Date.parse('2026-12-09T22:00:00Z'), larg
           if (cuerpoErr.error === 'telefono') { btn.disabled = false; btn.textContent = originalLabel; telError(telMensaje(paisSel)); return; }
         }
         if (!res.ok) throw new Error('Respuesta no OK: ' + res.status);
-        if (window.fbq) fbq('track', 'Lead', { content_name: 'Taller 9/12 — registro', content_category: formData.rubro }, { eventID: eventId });
+        // Desde el 3/12: el servidor dice el segmento y la página dispara el mismo evento que él, con el mismo event_id.
+        // Lead solo para el avatar (lo que optimizan las campañas); el resto, RegistroFuera. Sin segmento (servidor viejo), Lead como antes.
+        var seg = ''; try { seg = (await res.clone().json()).segmento || ''; } catch (x) {}
+        if (window.fbq) {
+          if (!seg || seg === 'avatar') fbq('track', 'Lead', { content_name: 'Taller 9/12 — registro', content_category: formData.rubro }, { eventID: eventId });
+          else fbq('trackCustom', 'RegistroFuera', { content_name: 'Taller 9/12 — registro', segmento: seg }, { eventID: eventId });
+        }
         const quierePrevia = PREVIA_ABIERTA && Date.now() < PREVIA_CIERRE && PREVIA_CLIENTES.includes(cl) && document.getElementById('previa').checked;
         form.innerHTML =
           '<div style="text-align:center;padding:16px 0">' +
