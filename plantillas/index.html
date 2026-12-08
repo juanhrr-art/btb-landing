@@ -1,0 +1,78 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Las dos plantillas · Be the Brand</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ECE8DB;--fg:#1E1E1E;--mut:#6B675C;--gold:#F5C842;--card:#F6F3EA}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:32px 16px 80px}
+.top{font:700 13px Figtree;letter-spacing:.18em;color:var(--mut)}.top b{color:#C99A00}
+nav{display:flex;gap:10px;margin:22px 0 8px;flex-wrap:wrap}nav a{background:var(--fg);color:var(--bg);text-decoration:none;padding:10px 16px;border-radius:999px;font-weight:600}
+h2{font:800 34px/1.15 Figtree;margin:48px 0 12px;border-bottom:4px solid var(--gold);padding-bottom:10px}
+h3{font:800 22px/1.25 Figtree;margin:32px 0 8px}h4{font:700 18px Figtree;margin:24px 0 6px}
+hr{border:0;border-top:1px solid #D8D3C4;margin:24px 0}
+.cb{position:relative;margin:14px 0}pre{background:var(--fg);color:var(--bg);padding:44px 16px 16px;border-radius:12px;white-space:pre-wrap;word-break:break-word;font:400 14.5px/1.5 ui-monospace,Menlo,monospace;margin:0}
+.cb button{position:absolute;top:8px;right:8px;background:var(--gold);border:0;border-radius:8px;padding:6px 12px;font:600 13px Figtree;cursor:pointer}
+code{background:#DDD8C8;padding:1px 5px;border-radius:4px;font-size:.92em}
+.tw{overflow-x:auto;margin:14px 0}table{border-collapse:collapse;font-size:14.5px;min-width:560px;background:var(--card)}th,td{border:1px solid #D8D3C4;padding:8px 10px;text-align:left;vertical-align:top}th{background:#E2DDCD}
+footer{margin-top:56px;color:var(--mut);font-size:14px}
+</style></head><body><main>
+<div class="top"><b>●</b> BE THE BRAND · TALLER 9/12</div>
+<nav><a href="#lista">1 · La lista de la mañana</a><a href="#minuta">2 · La minuta</a></nav>
+<section id="lista"><h2>La lista de la mañana</h2>
+<p>Para que cada mañana sepas a quién escribirle y tengas el mensaje listo, sin tener que acordarte vos.</p>
+<p>Funciona con Claude (o el asistente que uses). Armarla te lleva un rato la primera vez; después son un par de minutos por día.</p>
+<hr>
+<h3>Paso 0 · Definí el puesto</h3>
+<p>Antes de pedirle nada, decile a Claude qué trabajo hace para vos. Pegá esto en las instrucciones de un proyecto (si no usás proyectos, guardalo en una nota y pegalo arriba de la tabla cada mañana). Completá lo que está entre corchetes:</p>
+<div class="cb"><button onclick="cp(this)">Copiar</button><pre>Vas a trabajar como mi asistente de seguimiento de clientes.
+Mi negocio: [qué hacés, en una línea. Ej: agencia de contenido para restaurantes].
+Tu trabajo: cada mañana te paso mi tabla de pendientes y me decís a quién le tengo que escribir hoy, por qué, y me dejás el mensaje escrito.
+Reglas:
+- Nunca mandás nada. Escribís y yo mando.
+- Mensajes de WhatsApp de 2 a 4 líneas, con voseo, sin signos de apertura (¿ ¡) y sin emojis.
+- Cada mensaje que pide algo dice qué falta y para qué fecha lo necesito.
+- El mensaje de contacto termina con una pregunta o una idea concreta para su negocio. Nunca "pasaba a saludar" ni "quedo a disposición".
+- Si te falta un dato, no lo inventás: me lo preguntás a mí.
+- Cómo le hablo a cada cliente: [ej: a Laura, de vos y corto; a Sofi, suelto; al Dr. Paz, de usted].</pre></div>
+<h3>Paso 1 · La tabla de pendientes</h3>
+<p>La primera vez no la escribas a mano: pegale a Claude los chats de la última semana con cada cliente y pedile "armame la tabla de pendientes con estas columnas". Revisala y listo.</p>
+<p>Una fila por cada cosa que pediste o entregaste y todavía no se cerró. Y si con un cliente no tenés nada abierto, una fila con la fecha del último contacto. Esa no se borra, se actualiza. La podés tener en una nota, en una planilla o en el proyecto.</p>
+<div class="tw"><table><tr><th>Cliente</th><th>Contacto</th><th>Pedí / Entregué</th><th>Qué</th><th>Desde cuándo</th><th>Lo necesito para</th></tr><tr><td>Estudio Ríos</td><td>Laura</td><td>Pedí</td><td>los extractos de noviembre</td><td>26/11</td><td>3/12, para cerrar el informe del 4/12</td></tr><tr><td>Café Brote</td><td>Sofi</td><td>Entregué</td><td>las 3 placas de la semana</td><td>30/11</td><td>jueves 3/12, para publicar</td></tr><tr><td>Clínica Sur</td><td>Dr. Paz</td><td>último contacto</td><td>(nota: abren turnos a la tarde desde enero)</td><td>18/11</td><td>—</td></tr></table></div>
+<p>Lo único que mantenés vos: cuando pedís o entregás algo, una fila; cuando mandás un mensaje, la fecha; cuando llega, la borrás (si era la única fila de ese cliente, la cambiás por "último contacto" con la fecha de hoy).</p>
+<h3>Paso 2 · Las reglas (cuándo se escribe)</h3>
+<p>Pegalas junto con el puesto. Cambiá los plazos a los tuyos:</p>
+<div class="cb"><button onclick="cp(this)">Copiar</button><pre>Reglas para saber a quién escribirle:
+1. Pedí algo y no llegó: después de 1,5 días hábiles, repreguntar con qué falta y para qué fecha. (Si pedí el lunes a la mañana, se cumple el martes después del mediodía.) Si el cliente prometió una fecha, repreguntar ese mismo día si no llegó, aunque no hayan pasado los 1,5 días.
+2. Entregué algo y no hay respuesta: después de 2 días hábiles, pedir el OK.
+3. No hablé con un cliente en 7 días corridos (mirá la fecha más nueva de todas sus filas): mensaje corto de contacto, con una pregunta o una idea para su negocio, sin pedirle material.
+4. Si en la fila dice "le escribí [fecha]", los días se cuentan desde esa fecha.</pre></div>
+<h3>Paso 3 · Cada mañana</h3>
+<p>Pegás la tabla al día y escribís:</p>
+<div class="cb"><button onclick="cp(this)">Copiar</button><pre>Hoy es [fecha]. Con esta tabla y las reglas, armá mi lista de hoy: a quién escribirle, por qué regla, y el mensaje listo para copiar. Si a alguien todavía no le toca, no lo pongas.</pre></div>
+<p>Leés, corregís lo que no suene a vos, copiás y mandás desde tu WhatsApp. Cuando mandás, anotá en la fila "le escribí" con la fecha.</p>
+<hr>
+<p><b>Cuando corrijas un mensaje</b>, decile a Claude por qué ("con Laura nunca uses urgente") y sumalo a las instrucciones del Paso 0. Así cada semana corregís un poco menos.</p></section><section id="minuta"><h2>La minuta</h2>
+<p>La reunión termina y lo que te prometió el cliente ya está en tu lista de mañana. Si no llega, la lista te avisa el día que vence, con el mensaje escrito.</p>
+<p>De paso, quedan anotadas las tareas: quién hace qué y para cuándo.</p>
+<p>Funciona con Claude (o el asistente que uses).</p>
+<hr>
+<h3>Paso 0 · Tené la reunión en texto</h3>
+<p>La transcripción de Meet o Zoom (si la reunión es tuya y tu plan la tiene), una grabación del celular pasada a texto, o 5 líneas de lo que te acordás apenas cortás. Si grabás, avisale al cliente.</p>
+<h3>Paso 1 · El pedido</h3>
+<p>Abrí un chat nuevo (o el proyecto de tu asistente, si ya definiste el puesto con la lista de la mañana), pegá la transcripción y abajo esto:</p>
+<div class="cb"><button onclick="cp(this)">Copiar</button><pre>Esta es la reunión de hoy con [cliente]. Armá la minuta:
+1. Qué se decidió (una línea por decisión).
+2. Tareas: quién hace qué y para cuándo, en una tabla. Si no se dijo quién o para cuándo, poné FALTA y no lo inventes.
+3. Lo que quedó esperando del cliente, en una tabla con estas columnas: Cliente | Contacto | Pedí / Entregué (poné "Pedí") | Qué | Desde cuándo (hoy) | Lo necesito para (la fecha que prometió el cliente; si no dio, FALTA).
+4. Un mensaje de WhatsApp para el cliente, de 3 a 5 líneas, con voseo y sin signos de apertura, que confirme lo que quedamos. No lo mandes: lo leo yo.
+5. Para revisar antes de mandar: lo que no quedó claro en la reunión (fechas sin mes, quién es quién, temas sin dueño).</pre></div>
+<h3>Paso 2 · Lo que sale</h3>
+<div class="tw"><table><tr><th>Quién</th><th>Qué</th><th>Para cuándo</th></tr><tr><td>Vos</td><td>armar la propuesta de enero</td><td>4/12</td></tr><tr><td>Laura (Estudio Ríos)</td><td>mandar los extractos de noviembre</td><td>3/12</td></tr><tr><td>Vos</td><td>revisar los honorarios con el contador externo</td><td>FALTA</td></tr></table></div>
+<p>Revisás la tabla (si hay un FALTA, lo completás vos), corregís el mensaje y lo mandás.</p>
+<h3>Paso 3 · Conectalo con la lista de la mañana</h3>
+<p>Lo del punto 3 lo pegás tal cual en tu tabla de pendientes (tiene las mismas columnas). Si el cliente prometió una fecha y no llega, la lista de la mañana te lo marca ese mismo día.</p>
+<hr>
+<p><b>Regla de oro:</b> la minuta se hace el mismo día, así el mensaje le llega al cliente cuando todavía tiene la reunión fresca.</p></section>
+<footer>Juan Herrera · @juanhrr.mkt</footer></main>
+<script>function cp(b){try{navigator.clipboard.writeText(b.nextElementSibling.innerText);b.textContent='Copiado';setTimeout(()=>b.textContent='Copiar',1500)}catch(e){}}</script>
+</body></html>
